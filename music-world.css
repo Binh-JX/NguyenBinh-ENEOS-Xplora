@@ -829,14 +829,14 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 48px;
-    padding: 12px 20px;
+    min-height: 96px;
+    padding: 24px 36px;
     border: 1px solid #d95f3f;
     border-radius: 999px;
     background: #e7782f;
     color: #31231c;
     font-family: 'Space Mono', monospace;
-    font-size: .72rem;
+    font-size: 2.16rem;
     font-weight: 700;
     letter-spacing: .04em;
     text-decoration: none;
@@ -855,6 +855,9 @@
     #music-world .mw-original-watch {
         width: 100%;
         max-width: 320px;
+        min-height: 68px;
+        padding: 16px 12px;
+        font-size: clamp(1.25rem, 5.5vw, 1.5rem);
     }
 }
 
