@@ -801,11 +801,13 @@
 #music-world .mw-original-card {
     position: relative;
     z-index: 3;
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
     width: min(940px, 100%);
-    overflow: hidden;
-    text-align: left;
+    padding: clamp(12px, 2vw, 20px);
+    text-align: center;
     background: rgba(255, 253, 249, .96);
     border: 1px solid rgba(231, 120, 47, .28);
     border-radius: 14px;
@@ -815,47 +817,11 @@
 #music-world .mw-original-card-image {
     display: block;
     width: 100%;
-    height: 100%;
-    min-height: 290px;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
     object-position: center;
     background: #fff0df;
-}
-
-#music-world .mw-original-card-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 18px;
-    padding: clamp(24px, 4vw, 48px);
-}
-
-#music-world .mw-original-card-kicker {
-    margin: 0;
-    color: #a94d2c;
-    font-size: .68rem;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-}
-
-#music-world .mw-original-card-title {
-    margin: 0;
-    color: var(--ink);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.8rem, 3.4vw, 3rem);
-    font-weight: 600;
-    line-height: 1.02;
-}
-
-#music-world .mw-original-card-title span {
-    display: block;
-    margin-top: 8px;
-    color: #a94d2c;
-    font-size: .7em;
-    font-style: italic;
-    font-weight: 500;
 }
 
 #music-world .mw-original-watch {
@@ -886,22 +852,9 @@
 }
 
 @media (max-width: 640px) {
-    #music-world .mw-original-card {
-        grid-template-columns: 1fr;
-    }
-
-    #music-world .mw-original-card-image {
-        height: auto;
-        min-height: 0;
-        aspect-ratio: 16 / 9;
-    }
-
-    #music-world .mw-original-card-content {
-        padding: 24px;
-    }
-
     #music-world .mw-original-watch {
         width: 100%;
+        max-width: 320px;
     }
 }
 
