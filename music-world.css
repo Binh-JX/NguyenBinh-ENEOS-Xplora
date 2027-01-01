@@ -6,27 +6,20 @@
    inline Hero styles in index.html.
 
    Signature element: the "horizon thread" — a thin gold line
-   that crosses every full-bleed scene at a different height,
-   echoing the sea horizon the featured MV is built around,
-   and quietly rhyming with (not copying) the Hero's .s01-horizon.
+   crossing each scene, carrying a warm ivory, orange, coral and
+   gold palette throughout the music experience.
 ===================================================== */
 
 #music-world {
-    /* Warm amber/wine palette — replaces the previous near-black/purple
-       set so the whole page reads as a warm dusk rather than pure
-       black. Variable names kept identical on purpose: every gradient
-       and shadow already references these, so no other rule needed
-       to change. Approved direction: "giữ nền tối nhưng bớt đen,
-       tông ấm/sáng hơn, vẫn cinematic." */
-    --void: #1c130f;
-    --ink: #f7ede0;
-    --mist: rgba(247, 237, 224, .58);
-    --mist-faint: rgba(247, 237, 224, .32);
-    --gold: #c9a24a;
-    --gold-bright: #eccd7e;
-    --purple-deep: #3a2420;
-    --purple-mid: #5c3a2e;
-    --purple-glow: #8a4f3a;
+    --void: #fff8f0;
+    --ink: #31231c;
+    --mist: rgba(49, 35, 28, .76);
+    --mist-faint: rgba(49, 35, 28, .55);
+    --gold: #e7782f;
+    --gold-bright: #f0ad2e;
+    --purple-deep: #fff0df;
+    --purple-mid: #f8ccb3;
+    --purple-glow: #ec7663;
 
     position: relative;
     width: 100%;
@@ -76,9 +69,9 @@
     align-items: center;
     gap: 10px;
     padding: 16px 26px;
-    color: var(--gold-bright, #eccd7e);
-    background: rgba(28, 19, 15, .68);
-    border: 1.5px solid rgba(236, 205, 126, .55);
+    color: #a94d2c;
+    background: rgba(255, 250, 244, .88);
+    border: 1.5px solid rgba(231, 120, 47, .55);
     backdrop-filter: blur(10px);
     border-radius: 999px;
     font-family: inherit;
@@ -87,7 +80,7 @@
     letter-spacing: .12em;
     text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 4px 24px rgba(201, 162, 74, .28), 0 0 0 1px rgba(201, 162, 74, .12);
+    box-shadow: 0 4px 24px rgba(231, 120, 47, .18), 0 0 0 1px rgba(231, 120, 47, .1);
     transition: color .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease, transform .3s ease;
 }
 
@@ -100,10 +93,10 @@
 .mw-hubnav-trigger:hover,
 .mw-hubnav-trigger:focus-visible,
 .mw-hubnav[data-open="true"] .mw-hubnav-trigger {
-    color: #fff;
-    border-color: var(--gold-bright, #eccd7e);
-    background: rgba(28, 19, 15, .88);
-    box-shadow: 0 6px 32px rgba(201, 162, 74, .42), 0 0 0 1px rgba(201, 162, 74, .2);
+    color: #7e351f;
+    border-color: var(--gold-bright);
+    background: #fffdf9;
+    box-shadow: 0 6px 32px rgba(231, 120, 47, .22), 0 0 0 1px rgba(231, 120, 47, .12);
     transform: translateY(-1px);
 }
 
@@ -115,11 +108,11 @@
     display: flex;
     flex-direction: column;
     padding: 8px;
-    background: rgba(24, 16, 12, .92);
-    border: 1px solid rgba(247, 237, 224, .14);
+    background: rgba(255, 250, 244, .98);
+    border: 1px solid rgba(91, 53, 35, .14);
     border-radius: 10px;
     backdrop-filter: blur(14px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+    box-shadow: 0 20px 50px rgba(87, 47, 28, .16);
     opacity: 0;
     transform: translateY(-6px);
     pointer-events: none;
@@ -149,20 +142,20 @@
 
 .mw-hubnav-link:hover,
 .mw-hubnav-link:focus-visible {
-    color: #f7ede0;
-    background: rgba(247, 237, 224, .07);
+    color: #7e351f;
+    background: rgba(231, 120, 47, .08);
 }
 
 .mw-hubnav-link.is-current {
-    color: var(--gold-bright, #eccd7e);
-    background: rgba(201, 162, 74, .16);
+    color: #a94d2c;
+    background: rgba(231, 120, 47, .12);
 }
 
 .mw-hubnav-link.mw-hubnav-home {
     margin-bottom: 6px;
     padding-bottom: 12px;
-    border-bottom: 1px dashed rgba(247, 237, 224, .16);
-    color: #f7ede0;
+    border-bottom: 1px dashed rgba(91, 53, 35, .2);
+    color: var(--ink);
 }
 
 /* ---------- Shared scene shell ---------- */
@@ -187,7 +180,7 @@
     height: 1px;
     z-index: 2;
     background: linear-gradient(90deg, transparent, var(--gold) 35%, var(--gold-bright) 50%, var(--gold) 65%, transparent);
-    box-shadow: 0 0 18px 1px rgba(201, 162, 74, .35);
+    box-shadow: 0 0 18px 1px rgba(231, 120, 47, .25);
     opacity: .55;
     pointer-events: none;
 }
@@ -209,9 +202,9 @@
 ===================================================== */
 #music-world .mw-intro {
     background:
-        radial-gradient(120% 90% at 20% 15%, rgba(107, 63, 116, .35), transparent 60%),
-        radial-gradient(90% 70% at 85% 90%, rgba(201, 162, 74, .12), transparent 55%),
-        linear-gradient(180deg, #120a15 0%, var(--void) 70%);
+        radial-gradient(120% 90% at 20% 15%, rgba(236, 118, 99, .2), transparent 60%),
+        radial-gradient(90% 70% at 85% 90%, rgba(240, 173, 46, .22), transparent 55%),
+        linear-gradient(180deg, #fffdf9 0%, var(--void) 70%);
     padding: clamp(28px, 6vw, 90px);
     padding-bottom: clamp(70px, 12vh, 130px);
     padding-top: 0;
@@ -243,7 +236,7 @@
     background-image: url("music-banner.jpg");
     background-size: cover;
     background-position: center;
-    filter: blur(60px) brightness(.55) saturate(1.1);
+    filter: blur(60px) brightness(.9) saturate(1.05);
     transform: scale(1.15);
     z-index: 0;
 }
@@ -258,14 +251,14 @@
     z-index: 1;
 }
 
-/* Soft fade from the photo into the theme's warm dark tone below,
+/* Soft fade from the photo into the theme's warm ivory tone below,
    so the join reads as one continuous scene rather than a hard cut. */
 #music-world .mw-intro-banner::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
-    background: linear-gradient(180deg, rgba(28, 19, 15, 0) 62%, var(--void) 100%);
+    background: linear-gradient(180deg, rgba(255, 248, 240, 0) 58%, var(--void) 100%);
 }
 
 @media (max-width: 640px) {
@@ -276,7 +269,7 @@
    left button jumps to the existing cover-songs content (Featured MV
    + More Stories), right button jumps to the new original-song scene.
    Positioned relative to .mw-intro-banner (top:0, height:50vh), so
-   bottom-left of this nav lands in the dark letterbox area under the
+   bottom-left of this nav lands in the letterbox area under the
    photo, per Creative Director direction. */
 #music-world .mw-intro-bottom {
     display: flex;
@@ -308,8 +301,8 @@
     text-transform: uppercase;
     color: var(--mist);
     text-decoration: none;
-    background: rgba(10, 7, 9, .4);
-    border: 1px solid rgba(244, 238, 224, .22);
+    background: rgba(255, 248, 240, .76);
+    border: 1px solid rgba(91, 53, 35, .2);
     backdrop-filter: blur(6px);
     border-radius: 2px;
     transition: color .35s ease, border-color .35s ease, background-color .35s ease;
@@ -317,14 +310,14 @@
 
 #music-world .mw-intro-tab:hover,
 #music-world .mw-intro-tab:focus-visible {
-    color: var(--gold-bright);
+    color: #a94d2c;
     border-color: var(--gold);
 }
 
 #music-world .mw-intro-tab.is-active {
-    color: var(--gold-bright);
+    color: #a94d2c;
     border-color: var(--gold);
-    background: rgba(10, 7, 9, .58);
+    background: rgba(255, 248, 240, .94);
 }
 
 @media (max-width: 900px) {
@@ -388,8 +381,8 @@
 #music-world .mw-featured {
     --horizon-y: 44%;
     background:
-        linear-gradient(180deg, rgba(10, 7, 9, .15) 0%, rgba(10, 7, 9, .55) 62%, rgba(10, 7, 9, .92) 100%),
-        linear-gradient(200deg, #1a2430 0%, #2c2036 34%, var(--purple-deep) 58%, #4a2e2a 82%, #6b3f2c 100%);
+        linear-gradient(180deg, rgba(255, 248, 240, .04) 0%, rgba(255, 248, 240, .28) 68%, rgba(255, 248, 240, .78) 100%),
+        linear-gradient(200deg, #fff3e5 0%, #f9d5bd 34%, var(--purple-deep) 58%, #f3b59b 82%, #e7782f 100%);
 }
 
 /* Real still frame (when supplied) sits here via the --mv-bg custom
@@ -420,8 +413,8 @@
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(60% 50% at 75% 30%, rgba(236, 205, 126, .22), transparent 60%),
-        radial-gradient(50% 60% at 20% 80%, rgba(107, 63, 116, .4), transparent 65%);
+        radial-gradient(60% 50% at 75% 30%, rgba(240, 173, 46, .22), transparent 60%),
+        radial-gradient(50% 60% at 20% 80%, rgba(236, 118, 99, .22), transparent 65%);
     pointer-events: none;
 }
 
@@ -429,8 +422,8 @@
    soft-light touch so the photo itself remains the main character. */
 #music-world .mw-featured-visual.has-photo::after {
     background:
-        radial-gradient(60% 50% at 75% 30%, rgba(236, 205, 126, .14), transparent 60%),
-        radial-gradient(50% 60% at 20% 80%, rgba(107, 63, 116, .22), transparent 65%);
+        radial-gradient(60% 50% at 75% 30%, rgba(240, 173, 46, .1), transparent 60%),
+        radial-gradient(50% 60% at 20% 80%, rgba(236, 118, 99, .16), transparent 65%);
     mix-blend-mode: soft-light;
 }
 
@@ -443,10 +436,10 @@
    baked-in title/name text that a full-bleed crop would mutilate. The
    sharp image is shown whole via <img object-fit:contain>; the existing
    ::before layer (normally the sharp cropped background) is repurposed
-   as a blurred, dimmed fill so there's no empty void around it. */
+   as a blurred, softened fill so there's no empty void around it. */
 #music-world .mw-featured-visual.is-contain::before {
     animation: none;
-    filter: blur(56px) brightness(.45) saturate(1.1);
+    filter: blur(56px) brightness(.88) saturate(1.05);
     transform: scale(1.18);
 }
 
@@ -503,10 +496,10 @@
     bottom: 0;
     top: 30%;
     background: linear-gradient(180deg,
-        rgba(10, 7, 9, 0) 0%,
-        rgba(10, 7, 9, .28) 35%,
-        rgba(10, 7, 9, .74) 70%,
-        rgba(10, 7, 9, .93) 100%);
+        rgba(255, 248, 240, 0) 0%,
+        rgba(255, 248, 240, .16) 35%,
+        rgba(255, 248, 240, .48) 70%,
+        rgba(255, 248, 240, .72) 100%);
     pointer-events: none;
 }
 
@@ -521,8 +514,8 @@
     width: clamp(64px, 8vw, 92px);
     height: clamp(64px, 8vw, 92px);
     border-radius: 50%;
-    border: 1px solid rgba(244, 238, 224, .5);
-    background: rgba(10, 7, 9, .3);
+    border: 1px solid rgba(255, 255, 255, .8);
+    background: rgba(165, 70, 38, .68);
     backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
@@ -534,7 +527,7 @@
 #music-world .mw-play svg {
     width: 26%;
     height: 26%;
-    fill: var(--ink);
+    fill: #fff;
     margin-left: 3px;
 }
 
@@ -602,9 +595,9 @@
 }
 
 #music-world .mw-featured-duration {
-    color: var(--gold-bright);
+    color: #a94d2c;
     padding-right: 16px;
-    border-right: 1px solid rgba(244, 238, 224, .25);
+    border-right: 1px solid rgba(91, 53, 35, .25);
     margin-right: 16px;
 }
 
@@ -617,7 +610,7 @@
     content: "·";
     position: absolute;
     right: -2px;
-    color: rgba(244, 238, 224, .3);
+    color: rgba(91, 53, 35, .35);
 }
 
 /* =====================================================
@@ -625,7 +618,7 @@
 ===================================================== */
 #music-world .mw-works {
     padding: clamp(60px, 10vw, 120px) clamp(24px, 6vw, 90px);
-    background: linear-gradient(180deg, var(--void) 0%, #120a15 100%);
+    background: linear-gradient(180deg, #fff8f0 0%, #ffead8 100%);
 }
 
 #music-world .mw-works-eyebrow {
@@ -668,7 +661,7 @@
     background-image: var(--mv-bg, none);
     background-size: cover;
     background-position: center;
-    background-color: var(--purple-deep);
+    background-color: #f3b59b;
     transition: transform .6s ease;
 }
 
@@ -677,17 +670,17 @@
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(70% 60% at 70% 20%, rgba(236, 205, 126, .18), transparent 60%),
-        radial-gradient(60% 60% at 25% 85%, rgba(107, 63, 116, .38), transparent 65%),
-        linear-gradient(160deg, var(--purple-deep), var(--void));
+        radial-gradient(70% 60% at 70% 20%, rgba(240, 173, 46, .2), transparent 60%),
+        radial-gradient(60% 60% at 25% 85%, rgba(236, 118, 99, .2), transparent 65%),
+        linear-gradient(160deg, #f8ccb3, #fff8f0);
 }
 
 /* Once a real photo has loaded, pull the wash back to a light
    soft-light touch so the photo stays the main character. */
 #music-world .mw-work-visual.has-photo::after {
     background:
-        radial-gradient(70% 60% at 70% 20%, rgba(236, 205, 126, .1), transparent 60%),
-        radial-gradient(60% 60% at 25% 85%, rgba(107, 63, 116, .2), transparent 65%);
+        radial-gradient(70% 60% at 70% 20%, rgba(240, 173, 46, .1), transparent 60%),
+        radial-gradient(60% 60% at 25% 85%, rgba(236, 118, 99, .1), transparent 65%);
     mix-blend-mode: soft-light;
 }
 
@@ -709,6 +702,33 @@
     font-size: .65rem;
     letter-spacing: .1em;
     text-transform: uppercase;
+    color: var(--mist-faint);
+}
+
+#music-world .mw-work-japanese {
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--mist);
+}
+
+#music-world .mw-work-description {
+    display: block;
+    margin-top: 10px;
+    font-size: .88rem;
+    line-height: 1.55;
+    color: var(--mist);
+}
+
+#music-world .mw-work-duration,
+#music-world .mw-work-locations {
+    display: block;
+    margin-top: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    line-height: 1.6;
+    letter-spacing: .04em;
     color: var(--mist-faint);
 }
 
@@ -752,9 +772,9 @@
     gap: 18px;
     padding: clamp(24px, 6vw, 90px);
     background:
-        radial-gradient(70% 55% at 50% 20%, rgba(201, 162, 74, .12), transparent 60%),
-        radial-gradient(60% 60% at 50% 95%, rgba(107, 63, 116, .24), transparent 65%),
-        var(--void);
+        radial-gradient(70% 55% at 50% 20%, rgba(240, 173, 46, .2), transparent 60%),
+        radial-gradient(60% 60% at 50% 95%, rgba(236, 118, 99, .18), transparent 65%),
+        linear-gradient(135deg, #fff8f0, #fff0df);
 }
 
 #music-world .mw-originals-eyebrow {
@@ -789,8 +809,8 @@
     font-size: .64rem;
     letter-spacing: .22em;
     text-transform: uppercase;
-    color: var(--gold-bright);
-    border: 1px dashed rgba(236, 205, 126, .55);
+    color: #a94d2c;
+    border: 1px dashed rgba(231, 120, 47, .55);
     border-radius: 999px;
 }
 
@@ -805,9 +825,9 @@
     text-align: center;
     padding: clamp(60px, 12vh, 140px) clamp(24px, 6vw, 90px);
     background:
-        radial-gradient(80% 60% at 50% 100%, rgba(201, 162, 74, .10), transparent 60%),
-        radial-gradient(70% 60% at 50% 0%, rgba(107, 63, 116, .28), transparent 60%),
-        var(--void);
+        radial-gradient(80% 60% at 50% 100%, rgba(240, 173, 46, .2), transparent 60%),
+        radial-gradient(70% 60% at 50% 0%, rgba(236, 118, 99, .18), transparent 60%),
+        linear-gradient(135deg, #fff8f0, #fce4d8);
 }
 
 #music-world .mw-sea-text {
@@ -825,7 +845,7 @@
 
 #music-world .mw-sea-text em {
     font-style: italic;
-    color: var(--gold-bright);
+    color: #a94d2c;
 }
 
 /* =====================================================
@@ -842,8 +862,8 @@
     gap: 22px;
     padding: clamp(24px, 6vw, 90px);
     background:
-        radial-gradient(60% 50% at 50% 30%, rgba(201, 162, 74, .14), transparent 60%),
-        linear-gradient(180deg, #120a15 0%, var(--void) 100%);
+        radial-gradient(60% 50% at 50% 30%, rgba(240, 173, 46, .22), transparent 60%),
+        linear-gradient(180deg, #fff0df 0%, #fff8f0 100%);
 }
 
 #music-world .mw-destination-eyebrow {
@@ -880,13 +900,13 @@
 
 #music-world .mw-destination-link:hover,
 #music-world .mw-destination-link:focus-visible {
-    color: var(--gold-bright);
+    color: #a94d2c;
 }
 
 #music-world .mw-destination-link:hover::after,
 #music-world .mw-destination-link:focus-visible::after {
     transform: scaleX(1);
-    background: var(--gold-bright);
+    background: #a94d2c;
 }
 
 /* ---------- Reduced motion ---------- */

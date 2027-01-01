@@ -14,11 +14,11 @@
         title: "MUSIC & MV",
         tagline: "Stories told through sound, image and emotion.",
         theme: {
-            gold: "#c9a24a",
-            goldBright: "#eccd7e",
-            purpleDeep: "#241329",
-            purpleMid: "#43284f",
-            void: "#0a0709"
+            gold: "#e7782f",
+            goldBright: "#f0ad2e",
+            purpleDeep: "#fff0df",
+            purpleMid: "#f8ccb3",
+            void: "#fff8f0"
         },
         youtubeChannel: "https://www.youtube.com/@ThanhBinhNguyen-kg7xr"
     };
@@ -28,6 +28,15 @@
     // safe fallbacks — replace with real values when available.
     const musicWorks = [
         {
+            title: "ROCK TRONG LỬA CHÁY",
+            subtitle: "ROCK ON FIRE · OFFICIAL MUSIC VIDEO",
+            image: "rock-trong-lua-chay-thumbnail.png",
+            youtubeUrl: "https://www.youtube.com/watch?v=8O-buIyzC_s",
+            description: "Official music video for Rock Trong Lửa Cháy (Rock on Fire) by Thanh Bình Nguyễn.",
+            fit: "contain",
+            featured: true
+        },
+        {
             title: "BIỂN HÁT CHIỀU NAY",
             japaneseTitle: "夕暮れに歌う海",
             image: "Bien hat chieu nay-cover.png", // real thumbnail, confirmed via YouTube Studio
@@ -36,8 +45,7 @@
             youtubeUrl: "https://youtu.be/ku110OHK_FY", // confirmed via YouTube Studio: "BIỂN HÁT CHIỀU NAY | 夕暮れに歌う海 | Thanh Bình Cover"
             locations: ["Ito", "Jogasaki", "Kadowaki Cape", "Atami", "Lý Sơn Island", "Thiên Cầm", "Bình Thuận"],
             description: "A journey following the call of the sea — from Japan to Vietnam, from morning light to sunset and night.",
-            credit: "Vocals & Japanese lyric translation: Thanh Bình. First Vietnamese–Japanese bilingual performance of this song.",
-            featured: true
+            credit: "Vocals & Japanese lyric translation: Thanh Bình. First Vietnamese–Japanese bilingual performance of this song."
         },
         {
             title: "BIỂN HÁT CHIỀU NAY",
@@ -155,6 +163,8 @@
         const locationsEl = root.querySelector("[data-mv-locations]");
         const linkEl = root.querySelector("[data-mv-link]");
         const visualEl = root.querySelector("[data-mv-visual]");
+        const visualImgEl = root.querySelector("[data-mv-visual-img]");
+        const featuredEl = root.querySelector(".mw-featured");
         const creditEl = root.querySelector("[data-mv-credit]");
 
         if (titleEl) titleEl.textContent = work.title;
@@ -177,7 +187,22 @@
                 .join("");
         }
 
-        if (visualEl && work.image) setBackgroundPhoto(visualEl, work.image, work.imageFallback);
+        if (visualEl) {
+            const posterMode = work.fit === "contain";
+            visualEl.classList.toggle("is-contain", posterMode);
+            if (featuredEl) featuredEl.classList.toggle("is-poster-mode", posterMode);
+
+            if (work.image) setBackgroundPhoto(visualEl, work.image, work.imageFallback);
+            if (visualImgEl) {
+                if (posterMode && work.image) {
+                    visualImgEl.src = work.image;
+                    visualImgEl.hidden = false;
+                } else {
+                    visualImgEl.removeAttribute("src");
+                    visualImgEl.hidden = true;
+                }
+            }
+        }
 
         // Prefer the real video URL if/when it's supplied. Never invent one —
         // fall back to the always-valid channel link instead.
@@ -220,7 +245,13 @@
                         <div class="mw-work-visual" data-work-visual="${i}" aria-hidden="true"></div>
                         <div class="mw-work-meta">
                             <span class="mw-work-title">${w.title}</span>
+                            ${w.japaneseTitle ? `<span class="mw-work-japanese">${w.japaneseTitle}</span>` : ""}
                             ${w.subtitle ? `<span class="mw-work-subtitle">${w.subtitle}</span>` : ""}
+                            ${w.description ? `<span class="mw-work-description">${w.description}</span>` : ""}
+                            ${w.duration ? `<span class="mw-work-duration">${w.duration}</span>` : ""}
+                            ${Array.isArray(w.locations) && w.locations.length
+                                ? `<span class="mw-work-locations">${w.locations.join(" · ")}</span>`
+                                : ""}
                             ${w.credit ? `<span class="mw-work-credit">${w.credit}</span>` : ""}
                         </div>
                     </${tag}>
